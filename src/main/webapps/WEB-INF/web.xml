@@ -5,13 +5,20 @@
          version="5.0"
          metadata-complete="false">
 
+    <!--
+        Wire Jersey 3 to the programmatic ResourceConfig (MyApp).
+        MyApp registers:
+          - REST resource packages (org.example.RestAPI, org.example.filters)
+          - HK2 binder that provides UserNameInterface as a dynamic proxy
+          - RequestLoggingFilter (Jersey-level timing + path logging)
+    -->
     <servlet>
         <servlet-name>JerseyServlet</servlet-name>
         <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
 
         <init-param>
-            <param-name>jersey.config.server.provider.packages</param-name>
-            <param-value>org.example.RestAPI</param-value>
+            <param-name>jakarta.ws.rs.Application</param-name>
+            <param-value>org.example.MyApp</param-value>
         </init-param>
 
         <load-on-startup>1</load-on-startup>
@@ -22,6 +29,7 @@
         <url-pattern>/api/*</url-pattern>
     </servlet-mapping>
 
+    <!-- Servlet-level filter: logs ALL requests (including non-JAX-RS ones) -->
     <filter>
         <filter-name>MyFilter</filter-name>
         <filter-class>org.example.Filters.MyFilter</filter-class>
